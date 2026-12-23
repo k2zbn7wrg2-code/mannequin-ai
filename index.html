@@ -74,6 +74,28 @@ img,svg{display:block}
 .ticket-card .buy{width:100%;background:var(--blue-deep);color:#fff;padding:11px;border-radius:12px;font-weight:700;font-size:14px;transition:background .2s}
 .ticket-card .buy:hover{background:var(--blue)}
 @media(max-width:860px){.ticket-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.pkg-head{text-align:center;margin:36px 0 22px}
+.pkg-head h3{font-size:22px;color:var(--blue-deep);margin-bottom:8px}
+.pkg-head p{font-size:13.5px;color:var(--muted);max-width:760px;margin:0 auto;line-height:1.7}
+.pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pkg-card{background:var(--card);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.pkg-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(14,58,82,.16)}
+.pkg-card.hot{border:2px solid var(--gold)}
+.pkg-card .badge{position:absolute;top:-12px;right:16px;background:linear-gradient(135deg,var(--gold),#e0a94f);color:#5a3d12;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.pkg-card h3{font-size:17px;color:var(--blue-deep);margin-bottom:6px}
+.pkg-card .desc{font-size:12.5px;color:var(--muted);min-height:56px;margin-bottom:12px;line-height:1.65}
+.pkg-price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.pkg-price .now{font-size:28px;font-weight:900;color:var(--blue)}
+.pkg-price .unit{font-size:12.5px;color:var(--muted)}
+.pkg-price .old{font-size:13px;color:#9aa7ad;text-decoration:line-through}
+.pkg-price .save{font-size:12px;font-weight:800;color:#d97706;background:#fff4e0;padding:2px 8px;border-radius:999px}
+.pkg-card ul{list-style:none;margin:12px 0 18px;font-size:13px;color:var(--ink);flex:1}
+.pkg-card li{padding:4px 0;display:flex;gap:8px;align-items:flex-start}
+.pkg-card li::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-top:8px}
+.pkg-card .buy{width:100%;background:var(--blue-deep);color:#fff;padding:11px;border-radius:12px;font-weight:700;font-size:14px;transition:background .2s;cursor:pointer;border:none}
+.pkg-card .buy:hover{background:var(--blue)}
+@media(max-width:980px){.pkg-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pkg-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}.pkg-head{margin-top:28px}}
 
 /* 客服四大入口 */
 .ai-section{background:linear-gradient(180deg,#eaf6f9,#f6fbfc)}
@@ -339,21 +361,57 @@ img,svg{display:block}
         <p class="desc">含温泉公共泡池、休息区与免费储物柜，春节出行建议提前在线预订。</p>
         <div class="price">¥128<small> / 人</small></div>
         <ul><li>38–42℃ 多池区</li><li>免费储物柜</li><li>公共休息区</li></ul>
-        <button class="buy" data-open="chat">咨询春节门票</button>
+        <button class="buy" data-go="chat" data-q="春节门票多少钱">咨询春节门票</button>
       </div>
       <div class="ticket-card">
         <h3>儿童票政策</h3>
         <p class="desc">1.2 米以下儿童免票（须成人陪同）；1.2–1.5 米儿童享半价优惠。</p>
         <div class="price">半价<small> / 1.2–1.5m</small></div>
         <ul><li>1.2m 以下免票</li><li>1.2–1.5m 半价</li><li>需成人陪同入园</li></ul>
-        <button class="buy" data-open="chat">咨询儿童票</button>
+        <button class="buy" data-go="chat" data-q="儿童票怎么收费">咨询儿童票</button>
       </div>
       <div class="ticket-card">
         <h3>线上 &amp; 社群专属优惠</h3>
         <p class="desc">线上购票渠道与官方社群不定期发放专属券、套餐与活动福利。</p>
         <div class="price">专属<small> 优惠</small></div>
         <ul><li>线上渠道专属价</li><li>社群优惠券</li><li>节日套餐活动</li></ul>
-        <button class="buy" data-open="chat">领取优惠</button>
+        <button class="buy" data-go="chat" data-q="线上渠道和社群有优惠吗">领取优惠</button>
+      </div>
+    </div>
+
+    <div class="pkg-head">
+      <h3>🎫 温泉套票 · 亲子家庭优选</h3>
+      <p>套票含温泉门票与亲子 / 家庭体验，线上渠道与官方社群另有专属优惠。以下为课堂演示参考价，实际以景区官方当日公示与线上渠道为准。</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card hot">
+        <span class="badge">主推 · 亲子</span>
+        <h3>亲子套票（1大1小）</h3>
+        <p class="desc">含成人温泉票 1 张 + 1.2–1.5m 儿童温泉票 1 张，另赠亲子养生茶点与儿童戏水礼包。</p>
+        <div class="pkg-price"><span class="now">¥268</span><span class="unit">/套</span><span class="old">¥318</span><span class="save">省¥50</span></div>
+        <ul><li>成人 + 儿童温泉票</li><li>亲子养生茶点套餐</li><li>儿童戏水礼包</li><li>1.2m 以下儿童免票</li></ul>
+        <button class="buy" data-go="chat" data-q="亲子套票多少钱">咨询亲子套票</button>
+      </div>
+      <div class="pkg-card">
+        <h3>家庭欢享套票（2大1小）</h3>
+        <p class="desc">含 2 张成人温泉票 + 1 张儿童温泉票，搭配家庭养生餐与温泉茶点，一家三口泡汤更省心。</p>
+        <div class="pkg-price"><span class="now">¥398</span><span class="unit">/套</span><span class="old">¥496</span><span class="save">省¥98</span></div>
+        <ul><li>2 成人 + 1 儿童票</li><li>家庭养生餐</li><li>温泉茶点拼盘</li><li>免费储物柜</li></ul>
+        <button class="buy" data-go="chat" data-q="家庭套票多少钱">咨询家庭套票</button>
+      </div>
+      <div class="pkg-card">
+        <h3>双人暖汤套票（2成人）</h3>
+        <p class="desc">含 2 张成人温泉票与双人养生茶，适合情侣、闺蜜或好友结伴暖汤。</p>
+        <div class="pkg-price"><span class="now">¥238</span><span class="unit">/套</span><span class="old">¥304</span><span class="save">省¥66</span></div>
+        <ul><li>成人温泉票 ×2</li><li>双人养生茶</li><li>公共泡池 + 休息区</li><li>免费储物柜</li></ul>
+        <button class="buy" data-go="chat" data-q="双人套票多少钱">咨询双人套票</button>
+      </div>
+      <div class="pkg-card">
+        <h3>亲子双宝套票（1大2小）</h3>
+        <p class="desc">含 1 张成人温泉票 + 2 张儿童温泉票，加亲子茶点与两份戏水礼包，二孩家庭优选。</p>
+        <div class="pkg-price"><span class="now">¥358</span><span class="unit">/套</span><span class="old">¥420</span><span class="save">省¥62</span></div>
+        <ul><li>1 成人 + 2 儿童票</li><li>亲子养生茶点</li><li>儿童戏水礼包 ×2</li><li>需成人陪同入园</li></ul>
+        <button class="buy" data-go="chat" data-q="亲子双宝套票">咨询双宝套票</button>
       </div>
     </div>
   </div>
@@ -538,6 +596,7 @@ img,svg{display:block}
         <div class="t">🔥 大家常问</div>
         <div class="chips">
           <button class="chip" data-go="chat" data-q="春节门票多少钱">春节门票多少钱</button>
+          <button class="chip" data-go="chat" data-q="亲子套票多少钱">亲子套票</button>
           <button class="chip" data-go="chat" data-q="泡温泉有什么注意事项">泡汤注意事项</button>
           <button class="chip" data-go="faq">营业时间</button>
           <button class="chip" data-go="faq">怎么去？</button>
@@ -573,6 +632,7 @@ img,svg{display:block}
         <div class="msg-list" id="msgList"></div>
         <div class="quick-chips" id="quickChips">
           <button class="chip" data-q="春节门票多少钱">春节门票</button>
+          <button class="chip" data-q="亲子套票多少钱">亲子套票</button>
           <button class="chip" data-q="泡温泉有什么注意事项">泡汤注意</button>
           <button class="chip" data-q="营业时间">营业时间</button>
           <button class="chip" data-q="交通停车">交通停车</button>
@@ -654,7 +714,7 @@ img,svg{display:block}
             <label>核对票种（选填）</label>
             <select id="oTicket">
               <option value="">不指定，仅查询</option>
-              <option>成人温泉票</option><option>亲子套票（1大1小）</option><option>双人暖汤票</option>
+              <option>成人温泉票</option><option>亲子套票（1大1小）</option><option>家庭欢享套票（2大1小）</option><option>双人暖汤票</option><option>亲子双宝套票（1大2小）</option>
             </select>
           </div>
           <div class="field">
@@ -740,6 +800,10 @@ img,svg{display:block}
     {cat:'门票预订',q:'春节门票多少钱？',a:'春节期间成人日常票 128 元/人；1.2 米以下儿童免票，1.2–1.5 米儿童享半价。线上渠道与官方社群还有专属优惠，建议提前在线预订。'},
     {cat:'门票预订',q:'儿童票怎么收费？',a:'1.2 米以下儿童免票（须由成人陪同）；1.2–1.5 米儿童享半价；1.5 米以上按成人票标准收费。'},
     {cat:'门票预订',q:'线上渠道和社群有优惠吗？',a:'线上购票渠道与官方社群会不定期发放专属券、套餐与节日活动福利，可咨询泉小暖或关注官方社群领取。'},
+    {cat:'套票套餐',q:'有哪些套票？',a:'课堂演示提供亲子套票（1大1小）、家庭欢享套票（2大1小）、双人暖汤套票（2成人）和亲子双宝套票（1大2小），均含温泉门票及对应亲子 / 家庭体验；线上渠道与官方社群另有专属优惠，具体以景区官方当日公示为准。'},
+    {cat:'套票套餐',q:'亲子套票多少钱？包含什么？',a:'亲子套票（1大1小）演示价 268 元/套（原价约 318 元），含成人温泉票 1 张、1.2–1.5 米儿童温泉票 1 张、亲子养生茶点与儿童戏水礼包；1.2 米以下儿童免票。套票建议提前在线预订，使用规则以订单页为准。'},
+    {cat:'套票套餐',q:'家庭套票和双人套票呢？',a:'家庭欢享套票（2大1小）398 元/套，含 2 张成人票、1 张儿童票与家庭养生餐；双人暖汤套票（2成人）238 元/套，含 2 张成人票与双人养生茶；亲子双宝套票（1大2小）358 元/套。以上均为课堂演示参考价，实际以官方渠道为准。'},
+    {cat:'套票套餐',q:'套票可以退改吗？',a:'未使用且在有效期内的套票订单可在订单详情页申请退款；已核销或已过期订单不支持退改，具体以购买时的退改规则为准。'},
     {cat:'门票预订',q:'可以提前几天购票？',a:'支持提前 30 天在线预订；春节、节假日及周末为高峰，建议提前 1–3 天购票，避免现场排队。'},
     {cat:'温泉泡汤',q:'泡温泉有什么注意事项？',a:'空腹及饭后半小时内不建议泡汤；每次浸泡 15–20 分钟并及时补水；出池后注意保暖，酒后及高血压、心脏病患者请遵医嘱。'},
     {cat:'温泉泡汤',q:'温泉水温大概多少？',a:'公共泡池水温约 38–42℃，不同池区温度不同，可根据体感选择，避免长时间浸泡高温池。'},
@@ -752,7 +816,7 @@ img,svg{display:block}
     {cat:'退改政策',q:'门票可以退改吗？',a:'未使用且在有效期内的订单，可在订单详情页申请退款；已核销或已过期订单不支持退改。'},
     {cat:'退改政策',q:'退票多久到账？',a:'退款审核通过后一般 1–3 个工作日原路退回，具体到账时间以支付渠道处理进度为准。'}
   ];
-  var CATS=['全部','门票预订','温泉泡汤','温泉文化','交通出行','营业时间','退改政策'];
+  var CATS=['全部','门票预订','套票套餐','温泉泡汤','温泉文化','交通出行','营业时间','退改政策'];
   var catTabs=$('#catTabs'), faqList=$('#faqList'), currentCat='全部';
   CATS.forEach(function(c){
     var b=document.createElement('button');
@@ -821,6 +885,9 @@ img,svg{display:block}
     var reply, actions=null;
     if(/你好|您好|在吗|hi|hello|嗨/.test(t)){
       reply='您好呀，我是泉小暖～ 可以问我春节门票、泡汤注意事项、营业时间、交通停车、退改政策，也可以帮您提交工单或查询订单。';
+    }else if(/套票|亲子|家庭|双人|套餐|一家三口|两大一小|一大一小|小孩/.test(t)){
+      reply='为您介绍热门套票（课堂演示参考价，实际以景区官方当日公示为准）：① 亲子套票（1大1小）268 元/套，含成人+儿童温泉票、亲子养生茶点与儿童戏水礼包，原价约 318 元；② 家庭欢享套票（2大1小）398 元/套，含 2 成人+1 儿童票及家庭养生餐；③ 双人暖汤套票（2成人）238 元/套，含 2 张成人票与双人养生茶；④ 亲子双宝套票（1大2小）358 元/套。儿童身高规则：1.2 米以下免票，1.2–1.5 米半价。线上渠道与社群还有专属优惠，建议提前在线预订哦～';
+      actions=[{label:'查询订单',action:'order'},{label:'提交工单',action:'ticket'}];
     }else if(/春节|门票|价格|多少钱|票价|票种|收费|儿童票|优惠/.test(t)){
       reply='春节期间成人日常票 128 元/人；1.2 米以下儿童免票，1.2–1.5 米儿童半价。线上渠道和社群还有专属优惠哦～ 您可以查询订单，或在有售后问题时提交工单。';
       actions=[{label:'查询订单',action:'order'},{label:'提交工单',action:'ticket'}];
